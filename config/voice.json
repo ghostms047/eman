@@ -1,0 +1,2 @@
+{"stt": {"engine": "faster-whisper", "model_path": "models/stt", "language": "fa"},
+ "tts": {"engine": "piper", "model_path": "models/tts", "language": "fa", "speed": 1.0, "volume": 0.8}}

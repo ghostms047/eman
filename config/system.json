@@ -1,0 +1,9 @@
+{
+  "data_dir": "data",
+  "log_dir": "data/logs",
+  "log_level": "INFO",
+  "log_max_bytes": 2000000,
+  "log_backups": 3,
+  "network_guard": {"enabled": true, "allow_loopback": true},
+  "diagnostics": {"min_ram_gb": 16, "min_free_disk_gb": 20, "max_temperature_c": 85}
+}

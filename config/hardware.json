@@ -1,0 +1,2 @@
+{"display": {"driver": "mock"}, "camera": {"driver": "mock"}, "microphone": {"driver": "mock"}, "speaker": {"driver": "mock"},
+ "touch": {"driver": "mock", "shutdown_hold_s": 5.0}, "battery": {"driver": "mock"}}

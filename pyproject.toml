@@ -1,0 +1,13 @@
+[project]
+name = "eman"
+version = "0.1.0"
+description = "Eman - fully offline desktop robot"
+requires-python = ">=3.11"
+dependencies = []
+
+[project.optional-dependencies]
+dev = ["pytest"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+pythonpath = ["."]
