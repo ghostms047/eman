@@ -2,7 +2,7 @@
 
 Status: analysis only. No renderer exists yet. Do not redraw or restyle the art.
 
-## References received (to be uploaded to assets/faces/reference/)
+## References (in assets/faces/reference/ once uploaded)
 
 | Owner's file | Content |
 |---|---|
@@ -66,8 +66,19 @@ Foreground about #00FF91 on #000000. This differs slightly from the sheet's gree
 - Persian lip-sync mouths (proposed minimum): closed, small, open, wide, rounded,
   in a form that can be tinted to the expression colour.
 
-## Open questions for the owner
+## Owner decisions
 
-1. The red 266x223 face uses a gradient and an outlined mouth; the sheet's red
-   faces are flat. Which style is final?
-2. Is the canvas 266x223 the real display resolution?
+- The red style with gradient (1000031907.jpg) is final. It is used for `angry`.
+  `mischievous` exists only as flat sheet art and still needs a gradient version.
+- 266x223 is the real display resolution.
+- Temporary layers may be cut from the reference images.
+
+## Temporary layers
+
+`scripts/cut_face_layers.py` separates the reference art into full-canvas RGBA
+PNGs under `assets/faces/temporary/` and writes `assets/faces/expressions.json`.
+Result: 21 expressions, 72 layers. Sheet faces are scaled by 105/108 and aligned
+on the eye line. Horns and tear streams touch the eyes in the source, so they
+stay part of the eye layers. The owner's final PNGs replace these files.
+Native faces (`smirk`, `angry`) place the mouth lower than sheet faces; this is
+kept as drawn.

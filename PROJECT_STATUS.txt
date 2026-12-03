@@ -17,26 +17,32 @@ COMPLETED:
 - Diagnostics and startup self-check with graceful degradation
 - 16 tests passing (Linux, Python 3.13)
 - Face reference analysis, including the 20-expression sheet (docs/face-engine.md)
+- Temporary face layers cut from owner art (21 expressions, 72 layers) with
+  scripts/cut_face_layers.py; delivered to the owner as a zip for upload
 
 IN PROGRESS:
 - Nothing
 
 NEXT TASKS:
 1. Merge the Phase 1 pull request
-2. Phase 2: device registry and hardware interfaces with clearly labelled stubs
-3. Touch 5-second hold -> SHUTDOWN_REQUESTED -> save state; battery indicator
-4. Phase 3: face engine
+2. Owner uploads the assets/ folder (layers, references, expressions.json)
+3. Phase 2: device registry and hardware interfaces with clearly labelled stubs
+4. Touch 5-second hold -> SHUTDOWN_REQUESTED -> save state; battery indicator
+5. Phase 3: face engine (can start with the temporary layers)
 
 BLOCKED:
 - Hardware interfaces not specified (see docs/hardware.md)
 - Final layered face PNG assets not supplied
-- Face reference images not yet in the repository (owner to upload to assets/faces/reference/)
+- Face images and temporary layers not yet in the repository (owner upload;
+  binary files were not pushed through Composio)
+- Gradient version of the "mischievous" face not supplied
 - AI/STT/TTS model selection requires benchmarking
 - Original master prompt was received cut off during "Phase 5 - AI"
 
 IMPORTANT DECISIONS:
 - Core functionality must work offline; AI must not directly control hardware
 - Face artwork is supplied by the owner; never generate replacement artwork
+- Gradient red style is final; display resolution is 266x223
 - Local LLM replaceable; Qwen3 14B initial target; SQLite baseline
 - Core uses only the Python standard library; Python 3.11+; Linux first
 - One StateStore; one event bus dispatcher thread; handlers must be quick
@@ -49,7 +55,7 @@ FILES CREATED:
 - main.py, pyproject.toml
 - config/, core/, offline/, diagnostics/, startup/
 - data/ and models/ (README and .gitignore only)
-- scripts/eman.service
+- scripts/eman.service, scripts/cut_face_layers.py (needs numpy, scipy, Pillow)
 - tests/unit/, tests/integration/
 - docs/architecture.md, docs/face-engine.md, docs/hardware.md
 
@@ -77,7 +83,7 @@ VISION STATUS:
 Not implemented.
 
 FACE ENGINE STATUS:
-Not implemented. Reference analysis done.
+Renderer not implemented. Reference analysis done; temporary layers prepared.
 
 EMOTION STATUS:
 Not implemented (state fields only).
@@ -92,7 +98,7 @@ SAFETY STATUS:
 Not implemented.
 
 LAST ACTION:
-Pushed Phase 1 foundation to branch feat/phase1-foundation.
+Added the face layer cutting script and recorded owner decisions on the face.
 
 LAST COMMIT:
 See "git log" on feat/phase1-foundation (this file is in the final commit).
