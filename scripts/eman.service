@@ -1,0 +1,14 @@
+# systemd unit template. Adjust paths and user before installing.
+[Unit]
+Description=Eman offline desktop robot
+
+[Service]
+User=eman
+WorkingDirectory=/opt/eman
+ExecStart=/usr/bin/python3 main.py
+Restart=on-failure
+# OS-level offline guarantee: private network namespace with loopback only.
+PrivateNetwork=yes
+
+[Install]
+WantedBy=multi-user.target
