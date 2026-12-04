@@ -1,0 +1,711 @@
+{
+ "canvas": [
+  266,
+  223
+ ],
+ "background": "#000000",
+ "expressions": {
+  "neutral": {
+   "source": "1000031909.png",
+   "temporary": true,
+   "layers": [
+    {
+     "id": "eye_left",
+     "file": "temporary/neutral/eye_left.png",
+     "centre": [
+      71.0,
+      76.0
+     ]
+    },
+    {
+     "id": "eye_right",
+     "file": "temporary/neutral/eye_right.png",
+     "centre": [
+      197.5,
+      74.5
+     ]
+    },
+    {
+     "id": "mouth",
+     "file": "temporary/neutral/mouth.png",
+     "centre": [
+      136.0,
+      138.5
+     ]
+    }
+   ]
+  },
+  "happy": {
+   "source": "1000031909.png",
+   "temporary": true,
+   "layers": [
+    {
+     "id": "eye_left",
+     "file": "temporary/happy/eye_left.png",
+     "centre": [
+      77.0,
+      70.5
+     ]
+    },
+    {
+     "id": "eye_right",
+     "file": "temporary/happy/eye_right.png",
+     "centre": [
+      191.5,
+      70.0
+     ]
+    },
+    {
+     "id": "mouth",
+     "file": "temporary/happy/mouth.png",
+     "centre": [
+      134.5,
+      135.0
+     ]
+    }
+   ]
+  },
+  "wink": {
+   "source": "1000031909.png",
+   "temporary": true,
+   "layers": [
+    {
+     "id": "eye_left",
+     "file": "temporary/wink/eye_left.png",
+     "centre": [
+      81.5,
+      77.0
+     ]
+    },
+    {
+     "id": "eye_right",
+     "file": "temporary/wink/eye_right.png",
+     "centre": [
+      187.0,
+      74.0
+     ]
+    },
+    {
+     "id": "mouth",
+     "file": "temporary/wink/mouth.png",
+     "centre": [
+      138.5,
+      132.0
+     ]
+    }
+   ]
+  },
+  "surprised": {
+   "source": "1000031909.png",
+   "temporary": true,
+   "layers": [
+    {
+     "id": "eye_left",
+     "file": "temporary/surprised/eye_left.png",
+     "centre": [
+      78.5,
+      76.0
+     ]
+    },
+    {
+     "id": "eye_right",
+     "file": "temporary/surprised/eye_right.png",
+     "centre": [
+      190.5,
+      75.0
+     ]
+    },
+    {
+     "id": "mouth",
+     "file": "temporary/surprised/mouth.png",
+     "centre": [
+      135.5,
+      136.5
+     ]
+    }
+   ]
+  },
+  "blank": {
+   "source": "1000031909.png",
+   "temporary": true,
+   "layers": [
+    {
+     "id": "eye_left",
+     "file": "temporary/blank/eye_left.png",
+     "centre": [
+      74.0,
+      79.5
+     ]
+    },
+    {
+     "id": "eye_right",
+     "file": "temporary/blank/eye_right.png",
+     "centre": [
+      195.0,
+      79.0
+     ]
+    },
+    {
+     "id": "mouth",
+     "file": "temporary/blank/mouth.png",
+     "centre": [
+      136.0,
+      141.0
+     ]
+    }
+   ]
+  },
+  "sad": {
+   "source": "1000031909.png",
+   "temporary": true,
+   "layers": [
+    {
+     "id": "eye_left",
+     "file": "temporary/sad/eye_left.png",
+     "centre": [
+      74.0,
+      77.0
+     ]
+    },
+    {
+     "id": "eye_right",
+     "file": "temporary/sad/eye_right.png",
+     "centre": [
+      194.5,
+      74.5
+     ]
+    },
+    {
+     "id": "mouth",
+     "file": "temporary/sad/mouth.png",
+     "centre": [
+      136.5,
+      132.5
+     ]
+    }
+   ]
+  },
+  "crying": {
+   "source": "1000031909.png",
+   "temporary": true,
+   "layers": [
+    {
+     "id": "eye_left",
+     "file": "temporary/crying/eye_left.png",
+     "centre": [
+      75.0,
+      102.5
+     ]
+    },
+    {
+     "id": "eye_right",
+     "file": "temporary/crying/eye_right.png",
+     "centre": [
+      193.5,
+      101.5
+     ]
+    },
+    {
+     "id": "mouth",
+     "file": "temporary/crying/mouth.png",
+     "centre": [
+      135.0,
+      130.5
+     ]
+    }
+   ]
+  },
+  "love": {
+   "source": "1000031909.png",
+   "temporary": true,
+   "layers": [
+    {
+     "id": "eye_left",
+     "file": "temporary/love/eye_left.png",
+     "centre": [
+      79.0,
+      76.0
+     ]
+    },
+    {
+     "id": "eye_right",
+     "file": "temporary/love/eye_right.png",
+     "centre": [
+      189.5,
+      75.0
+     ]
+    },
+    {
+     "id": "mouth",
+     "file": "temporary/love/mouth.png",
+     "centre": [
+      134.5,
+      130.0
+     ]
+    }
+   ]
+  },
+  "shy": {
+   "source": "1000031909.png",
+   "temporary": true,
+   "layers": [
+    {
+     "id": "eye_left",
+     "file": "temporary/shy/eye_left.png",
+     "centre": [
+      77.0,
+      73.0
+     ]
+    },
+    {
+     "id": "eye_right",
+     "file": "temporary/shy/eye_right.png",
+     "centre": [
+      191.5,
+      71.5
+     ]
+    },
+    {
+     "id": "fx_blush_left",
+     "file": "temporary/shy/fx_blush_left.png",
+     "centre": [
+      50.0,
+      125.5
+     ]
+    },
+    {
+     "id": "fx_blush_right",
+     "file": "temporary/shy/fx_blush_right.png",
+     "centre": [
+      217.5,
+      125.0
+     ]
+    },
+    {
+     "id": "mouth",
+     "file": "temporary/shy/mouth.png",
+     "centre": [
+      135.5,
+      137.0
+     ]
+    }
+   ]
+  },
+  "cool": {
+   "source": "1000031909.png",
+   "temporary": true,
+   "layers": [
+    {
+     "id": "eye_left",
+     "file": "temporary/cool/eye_left.png",
+     "centre": [
+      75.0,
+      57.5
+     ]
+    },
+    {
+     "id": "eye_right",
+     "file": "temporary/cool/eye_right.png",
+     "centre": [
+      193.5,
+      58.0
+     ]
+    },
+    {
+     "id": "fx_glasses",
+     "file": "temporary/cool/fx_glasses.png",
+     "centre": [
+      134.0,
+      111.5
+     ]
+    },
+    {
+     "id": "mouth",
+     "file": "temporary/cool/mouth.png",
+     "centre": [
+      134.5,
+      152.5
+     ]
+    }
+   ]
+  },
+  "sleeping": {
+   "source": "1000031909.png",
+   "temporary": true,
+   "layers": [
+    {
+     "id": "eye_left",
+     "file": "temporary/sleeping/eye_left.png",
+     "centre": [
+      76.5,
+      80.5
+     ]
+    },
+    {
+     "id": "eye_right",
+     "file": "temporary/sleeping/eye_right.png",
+     "centre": [
+      191.5,
+      81.0
+     ]
+    },
+    {
+     "id": "fx_z_large",
+     "file": "temporary/sleeping/fx_z_large.png",
+     "centre": [
+      244.0,
+      27.0
+     ]
+    },
+    {
+     "id": "fx_z_small",
+     "file": "temporary/sleeping/fx_z_small.png",
+     "centre": [
+      212.0,
+      45.5
+     ]
+    },
+    {
+     "id": "mouth",
+     "file": "temporary/sleeping/mouth.png",
+     "centre": [
+      135.0,
+      128.0
+     ]
+    }
+   ]
+  },
+  "confused": {
+   "source": "1000031909.png",
+   "temporary": true,
+   "layers": [
+    {
+     "id": "eye_left",
+     "file": "temporary/confused/eye_left.png",
+     "centre": [
+      80.5,
+      78.0
+     ]
+    },
+    {
+     "id": "eye_right",
+     "file": "temporary/confused/eye_right.png",
+     "centre": [
+      188.0,
+      74.0
+     ]
+    },
+    {
+     "id": "fx_question",
+     "file": "temporary/confused/fx_question.png",
+     "centre": [
+      243.0,
+      39.0
+     ]
+    },
+    {
+     "id": "mouth",
+     "file": "temporary/confused/mouth.png",
+     "centre": [
+      136.0,
+      136.0
+     ]
+    }
+   ]
+  },
+  "alert": {
+   "source": "1000031909.png",
+   "temporary": true,
+   "layers": [
+    {
+     "id": "eye_left",
+     "file": "temporary/alert/eye_left.png",
+     "centre": [
+      70.0,
+      75.0
+     ]
+    },
+    {
+     "id": "eye_right",
+     "file": "temporary/alert/eye_right.png",
+     "centre": [
+      173.5,
+      74.0
+     ]
+    },
+    {
+     "id": "fx_exclaim_1",
+     "file": "temporary/alert/fx_exclaim_1.png",
+     "centre": [
+      230.0,
+      35.5
+     ]
+    },
+    {
+     "id": "fx_exclaim_2",
+     "file": "temporary/alert/fx_exclaim_2.png",
+     "centre": [
+      251.5,
+      31.5
+     ]
+    },
+    {
+     "id": "mouth",
+     "file": "temporary/alert/mouth.png",
+     "centre": [
+      123.5,
+      137.5
+     ]
+    }
+   ]
+  },
+  "nervous": {
+   "source": "1000031909.png",
+   "temporary": true,
+   "layers": [
+    {
+     "id": "eye_left",
+     "file": "temporary/nervous/eye_left.png",
+     "centre": [
+      81.0,
+      81.5
+     ]
+    },
+    {
+     "id": "eye_right",
+     "file": "temporary/nervous/eye_right.png",
+     "centre": [
+      188.5,
+      77.5
+     ]
+    },
+    {
+     "id": "fx_sweat",
+     "file": "temporary/nervous/fx_sweat.png",
+     "centre": [
+      244.0,
+      38.5
+     ]
+    },
+    {
+     "id": "mouth",
+     "file": "temporary/nervous/mouth.png",
+     "centre": [
+      136.0,
+      139.0
+     ]
+    }
+   ]
+  },
+  "mischievous": {
+   "source": "1000031909.png",
+   "temporary": true,
+   "layers": [
+    {
+     "id": "eye_left",
+     "file": "temporary/mischievous/eye_left.png",
+     "centre": [
+      75.0,
+      56.0
+     ]
+    },
+    {
+     "id": "eye_right",
+     "file": "temporary/mischievous/eye_right.png",
+     "centre": [
+      193.5,
+      54.5
+     ]
+    },
+    {
+     "id": "mouth",
+     "file": "temporary/mischievous/mouth.png",
+     "centre": [
+      134.0,
+      130.5
+     ]
+    }
+   ]
+  },
+  "upset": {
+   "source": "1000031909.png",
+   "temporary": true,
+   "layers": [
+    {
+     "id": "eye_left",
+     "file": "temporary/upset/eye_left.png",
+     "centre": [
+      76.5,
+      76.5
+     ]
+    },
+    {
+     "id": "eye_right",
+     "file": "temporary/upset/eye_right.png",
+     "centre": [
+      192.0,
+      75.0
+     ]
+    },
+    {
+     "id": "mouth",
+     "file": "temporary/upset/mouth.png",
+     "centre": [
+      136.0,
+      133.5
+     ]
+    }
+   ]
+  },
+  "idle_white": {
+   "source": "1000031909.png",
+   "temporary": true,
+   "layers": [
+    {
+     "id": "eye_left",
+     "file": "temporary/idle_white/eye_left.png",
+     "centre": [
+      77.0,
+      76.5
+     ]
+    },
+    {
+     "id": "eye_right",
+     "file": "temporary/idle_white/eye_right.png",
+     "centre": [
+      191.5,
+      72.5
+     ]
+    },
+    {
+     "id": "mouth",
+     "file": "temporary/idle_white/mouth.png",
+     "centre": [
+      135.5,
+      139.5
+     ]
+    }
+   ]
+  },
+  "starstruck": {
+   "source": "1000031909.png",
+   "temporary": true,
+   "layers": [
+    {
+     "id": "eye_left",
+     "file": "temporary/starstruck/eye_left.png",
+     "centre": [
+      77.0,
+      63.5
+     ]
+    },
+    {
+     "id": "eye_right",
+     "file": "temporary/starstruck/eye_right.png",
+     "centre": [
+      191.5,
+      62.5
+     ]
+    },
+    {
+     "id": "mouth",
+     "file": "temporary/starstruck/mouth.png",
+     "centre": [
+      138.5,
+      124.5
+     ]
+    }
+   ]
+  },
+  "dizzy": {
+   "source": "1000031909.png",
+   "temporary": true,
+   "layers": [
+    {
+     "id": "eye_left",
+     "file": "temporary/dizzy/eye_left.png",
+     "centre": [
+      80.5,
+      71.0
+     ]
+    },
+    {
+     "id": "eye_right",
+     "file": "temporary/dizzy/eye_right.png",
+     "centre": [
+      188.5,
+      71.5
+     ]
+    },
+    {
+     "id": "mouth",
+     "file": "temporary/dizzy/mouth.png",
+     "centre": [
+      135.0,
+      135.0
+     ]
+    }
+   ]
+  },
+  "smirk": {
+   "source": "1000031902.jpg",
+   "temporary": true,
+   "layers": [
+    {
+     "id": "eye_left",
+     "file": "temporary/smirk/eye_left.png",
+     "centre": [
+      70.0,
+      75.5
+     ]
+    },
+    {
+     "id": "eye_right",
+     "file": "temporary/smirk/eye_right.png",
+     "centre": [
+      198.0,
+      75.5
+     ]
+    },
+    {
+     "id": "mouth",
+     "file": "temporary/smirk/mouth.png",
+     "centre": [
+      156.5,
+      158.0
+     ]
+    }
+   ]
+  },
+  "angry": {
+   "source": "1000031907.jpg",
+   "temporary": true,
+   "layers": [
+    {
+     "id": "eye_left",
+     "file": "temporary/angry/eye_left.png",
+     "centre": [
+      70.0,
+      80.0
+     ]
+    },
+    {
+     "id": "eye_right",
+     "file": "temporary/angry/eye_right.png",
+     "centre": [
+      208.0,
+      80.0
+     ]
+    },
+    {
+     "id": "mouth",
+     "file": "temporary/angry/mouth.png",
+     "centre": [
+      155.5,
+      171.0
+     ]
+    }
+   ]
+  }
+ }
+}

@@ -1,109 +1,109 @@
 PROJECT: Eman
 
 CURRENT PHASE:
-Foundation / Repository Setup
+Phase 1 - Foundation (implemented on branch feat/phase1-foundation; awaiting owner review/merge)
 
 CURRENT TASK:
-Establish the GitHub source of truth and project documentation.
+Owner review of the Phase 1 pull request.
 
 OVERALL PROGRESS:
-Repository created. Detailed README added. Core implementation has not started yet.
+About 10% (rough estimate).
 
 COMPLETED:
-- Created public GitHub repository: ghostms047/eman
-- Added initial repository initialization
-- Added detailed README
-- Documented offline/local-first requirements
-- Documented architecture and Project CC workflow
-- Documented hardware target
-- Documented face-reference-image requirements
-- Documented development phases
+- Repository documentation and Project CC workflow
+- JSON configuration with *.local.json overrides, logging
+- Event bus, event types, central state, service lifecycle, safe shutdown
+- Python-level offline network guard and import scanner
+- Diagnostics and startup self-check with graceful degradation
+- 16 tests passing (Linux, Python 3.13)
+- Face reference analysis, including the 20-expression sheet (docs/face-engine.md)
+- Temporary face layers cut from owner art (21 expressions, 72 layers) with
+  scripts/cut_face_layers.py; delivered to the owner as a zip for upload
 
 IN PROGRESS:
-- Initial software architecture and foundation implementation
+- Nothing
 
 NEXT TASKS:
-1. Inspect repository structure and establish the initial package layout.
-2. Implement core configuration and logging.
-3. Implement Event Bus and event types.
-4. Implement central EmanState.
-5. Implement lifecycle/startup and diagnostics foundations.
-6. Create/update documentation for the implemented architecture.
-7. Begin hardware abstraction layer.
+1. Merge the Phase 1 pull request
+2. Owner uploads the assets/ folder (layers, references, expressions.json)
+3. Phase 2: device registry and hardware interfaces with clearly labelled stubs
+4. Touch 5-second hold -> SHUTDOWN_REQUESTED -> save state; battery indicator
+5. Phase 3: face engine (can start with the temporary layers)
 
 BLOCKED:
-- Final hardware interfaces are not yet fully specified.
-- Final Eman face PNG asset package has not yet been integrated.
-- Final local AI/STT/TTS model selection requires benchmarking.
+- Hardware interfaces not specified (see docs/hardware.md)
+- Final layered face PNG assets not supplied
+- Face images and temporary layers not yet in the repository (owner upload;
+  binary files were not pushed through Composio)
+- Gradient version of the "mischievous" face not supplied
+- AI/STT/TTS model selection requires benchmarking
+- Original master prompt was received cut off during "Phase 5 - AI"
 
 IMPORTANT DECISIONS:
-- Core functionality must work offline.
-- GitHub is the source of truth.
-- PROJECT_STATUS.txt is the Project CC handoff file.
-- AI must not directly control hardware.
-- Face artwork is supplied by the project owner; the software animates PNG assets and must not generate replacement face artwork.
-- Architecture must keep the local AI model replaceable.
-- Target local LLM range is approximately 14B–20B; Qwen3 14B is the initial practical target.
-- Qt/QML and native rendering may be used for smooth face/UI performance.
-- SQLite is the baseline local database.
+- Core functionality must work offline; AI must not directly control hardware
+- Face artwork is supplied by the owner; never generate replacement artwork
+- Gradient red style is final; display resolution is 266x223
+- Local LLM replaceable; Qwen3 14B initial target; SQLite baseline
+- Core uses only the Python standard library; Python 3.11+; Linux first
+- One StateStore; one event bus dispatcher thread; handlers must be quick
+- Only the database check is boot-critical
+- Network guard covers Python sockets only; scripts/eman.service covers the OS
+- Qt/QML and native rendering may be used for the face, as a separate process
+- Module folders are created only when they have real code
 
 FILES CREATED:
-- README.md
-- PROJECT_STATUS.txt
+- main.py, pyproject.toml
+- config/, core/, offline/, diagnostics/, startup/
+- data/ and models/ (README and .gitignore only)
+- scripts/eman.service, scripts/cut_face_layers.py (needs numpy, scipy, Pillow)
+- tests/unit/, tests/integration/
+- docs/architecture.md, docs/face-engine.md, docs/hardware.md
 
 FILES MODIFIED:
-- None beyond repository initialization/documentation.
+- PROJECT_STATUS.txt
 
 FILES STILL NEEDED:
-- Application source tree
-- Core modules
-- Hardware adapters
-- Face Engine
-- Voice pipeline
-- AI/Model Manager
-- Memory system
-- Vision system
-- Emotion system
-- Task system
-- Safety system
-- Tests
-- Detailed docs
+- hardware/, face_engine/, voice/, ai/, memory/, vision/, emotion/, tasks/,
+  safety/, users/, personality/, services/, ui/, communication/, security/
 
 KNOWN BUGS:
-- None yet; implementation has not started.
+- None known. Device checks test presence only (Linux).
+- Configuration values are not type-validated.
 
 HARDWARE STATUS:
-Target hardware documented. Exact device drivers/interfaces pending.
+No drivers. Nothing tested on target hardware. VRAM and camera risks in docs/hardware.md.
 
 AI STATUS:
-Architecture documented. Model not integrated yet.
+Not implemented. config/ai.json values are provisional.
 
 VOICE STATUS:
-Architecture documented. Local Persian STT/TTS not integrated yet.
+Not implemented. faster-whisper and Piper are provisional choices.
 
 VISION STATUS:
-Architecture documented. Camera/vision pipeline not integrated yet.
+Not implemented.
 
 FACE ENGINE STATUS:
-Architecture documented. Final PNG assets not integrated yet.
+Renderer not implemented. Reference analysis done; temporary layers prepared.
 
 EMOTION STATUS:
-Architecture documented. Implementation not started.
+Not implemented (state fields only).
 
 MEMORY STATUS:
-Architecture documented. SQLite/memory implementation not started.
+Not implemented. Startup creates and integrity-checks an empty SQLite file.
 
 TASK SYSTEM STATUS:
-Architecture documented. Implementation not started.
+Not implemented.
 
 SAFETY STATUS:
-Architecture documented. Implementation not started.
+Not implemented.
 
 LAST ACTION:
-Created repository and added initial documentation.
+Added the face layer cutting script and recorded owner decisions on the face.
 
 LAST COMMIT:
-Repository initialization/documentation commit.
+See "git log" on feat/phase1-foundation (this file is in the final commit).
 
 NEXT CLAUDE INSTRUCTION:
-Read README.md and this file first. Inspect the actual repository state before coding. Start with the foundation phase: configuration, logging, Event Bus, central state, lifecycle, and diagnostics. Do not implement fake functionality or assume unavailable hardware is present.
+Read README.md and this file, then inspect the repository and open pull requests.
+Run "python3 -m pytest" and "python3 main.py --check". Once Phase 1 is merged,
+start Phase 2. Update this file after each significant step.

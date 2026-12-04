@@ -1,0 +1,1 @@
+{"runtime": "llama.cpp", "model_name": "qwen3-14b", "model_path": "models/llm/qwen3-14b-q4_k_m.gguf", "quantization": "Q4_K_M", "gpu_layers": "auto", "context_tokens": 8192}
