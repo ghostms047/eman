@@ -1,13 +1,13 @@
 PROJECT: Eman
 
 CURRENT PHASE:
-Phase 1 - Foundation (implemented on branch feat/phase1-foundation; awaiting owner review/merge)
+Phase 3 - Face Engine (animation core), started before Phase 2 at the owner's request.
 
 CURRENT TASK:
-Owner review of the Phase 1 pull request.
+Owner review of the face animation preview and pull request.
 
 OVERALL PROGRESS:
-About 10% (rough estimate).
+About 18% (rough estimate).
 
 COMPLETED:
 - Repository documentation and Project CC workflow
@@ -15,27 +15,28 @@ COMPLETED:
 - Event bus, event types, central state, service lifecycle, safe shutdown
 - Python-level offline network guard and import scanner
 - Diagnostics and startup self-check with graceful degradation
-- 16 tests passing (Linux, Python 3.13)
+- 17 tests passing (Linux, Python 3.13, g++ 13)
 - Face reference analysis, including the 20-expression sheet (docs/face-engine.md)
 - Temporary face layers cut from owner art (21 expressions, 72 layers) with
-  scripts/cut_face_layers.py; delivered to the owner as a zip for upload
+  scripts/cut_face_layers.py; uploaded and merged (pull request #1)
+- C++ face animation core: blink, gaze, idle motion, effect motion, shape and
+  colour transitions for all 21 expressions; preview tool; tests
 
 IN PROGRESS:
 - Nothing
 
 NEXT TASKS:
-1. Merge the Phase 1 pull request
-2. Owner uploads the assets/ folder (layers, references, expressions.json)
-3. Phase 2: device registry and hardware interfaces with clearly labelled stubs
-4. Touch 5-second hold -> SHUTDOWN_REQUESTED -> save state; battery indicator
-5. Phase 3: face engine (can start with the temporary layers)
+1. Owner judges the preview; tune config/face.json or motion code
+2. Phase 2: device registry and hardware interfaces with clearly labelled stubs
+3. Touch 5-second hold -> SHUTDOWN_REQUESTED -> save state; battery indicator
+4. Qt/QML renderer around the Animator; local socket link to the Python core
+5. Listening/thinking behaviours; lip sync with the voice phase
 
 BLOCKED:
 - Hardware interfaces not specified (see docs/hardware.md)
-- Final layered face PNG assets not supplied
-- Face images and temporary layers not yet in the repository (owner upload;
-  binary files were not pushed through Composio)
+- Final layered face PNG assets not supplied (temporary layers in use)
 - Gradient version of the "mischievous" face not supplied
+- Qt was not installed in the development workspace
 - AI/STT/TTS model selection requires benchmarking
 - Original master prompt was received cut off during "Phase 5 - AI"
 
@@ -56,18 +57,23 @@ FILES CREATED:
 - config/, core/, offline/, diagnostics/, startup/
 - data/ and models/ (README and .gitignore only)
 - scripts/eman.service, scripts/cut_face_layers.py (needs numpy, scipy, Pillow)
-- tests/unit/, tests/integration/
+- tests/unit/, tests/integration/, tests/face/
+- face_engine/ (CMake, include/, src/, tools/, tests/)
+- scripts/render_face_preview.py
+- assets/faces/ (references, temporary layers, expressions.json)
 - docs/architecture.md, docs/face-engine.md, docs/hardware.md
 
 FILES MODIFIED:
-- PROJECT_STATUS.txt
+- PROJECT_STATUS.txt, config/face.json, docs/face-engine.md
 
 FILES STILL NEEDED:
-- hardware/, face_engine/, voice/, ai/, memory/, vision/, emotion/, tasks/,
+- hardware/, face_engine/qml, voice/, ai/, memory/, vision/, emotion/, tasks/,
   safety/, users/, personality/, services/, ui/, communication/, security/
 
 KNOWN BUGS:
 - None known. Device checks test presence only (Linux).
+- Startup diagnostics still report the face renderer as not implemented
+  (correct: nothing draws on a screen yet).
 - Configuration values are not type-validated.
 
 HARDWARE STATUS:
@@ -83,7 +89,8 @@ VISION STATUS:
 Not implemented.
 
 FACE ENGINE STATUS:
-Renderer not implemented. Reference analysis done; temporary layers prepared.
+Animation core implemented and tested off-screen. Blink, eye movement, idle
+motion and transitions: done. Lip sync and on-screen renderer: not implemented.
 
 EMOTION STATUS:
 Not implemented (state fields only).
@@ -98,12 +105,13 @@ SAFETY STATUS:
 Not implemented.
 
 LAST ACTION:
-Added the face layer cutting script and recorded owner decisions on the face.
+Built the C++ face animation core and a preview video on branch
+feat/face-animation-core.
 
 LAST COMMIT:
-See "git log" on feat/phase1-foundation (this file is in the final commit).
+See "git log" on feat/face-animation-core (this file is in the final commit).
 
 NEXT CLAUDE INSTRUCTION:
 Read README.md and this file, then inspect the repository and open pull requests.
-Run "python3 -m pytest" and "python3 main.py --check". Once Phase 1 is merged,
-start Phase 2. Update this file after each significant step.
+Run "python3 -m pytest" (builds the C++ core) and "python3 main.py --check".
+Apply the owner's animation feedback, then start Phase 2.
