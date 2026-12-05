@@ -34,6 +34,7 @@ class EventType(Enum):
     NETWORK_VIOLATION = auto()
     SYSTEM_READY = auto()
     SPEAK_REQUESTED = auto()
+    DEVICE_STATUS_CHANGED = auto()
 
 
 @dataclass(frozen=True)

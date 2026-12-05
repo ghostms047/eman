@@ -46,4 +46,4 @@ def check_tts(config: Config) -> CheckResult:
 
 
 def check_face_renderer(config: Config) -> CheckResult:
-    return CheckResult("face_renderer", Status.NOT_IMPLEMENTED, "planned for Phase 3")
+    return CheckResult("face_renderer", Status.NOT_IMPLEMENTED, "animation core built; no on-screen renderer")

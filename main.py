@@ -11,6 +11,9 @@ from core.application import EmanApp
 from core.config import Config, ConfigError
 from core.event_types import Event, EventType
 from core.logger import setup_logging
+from core.persistence import StatePersistence
+from hardware.hardware_manager import HardwareManager
+from hardware.power import power_off
 from offline.network_guard import NetworkGuard
 from offline.offline_checker import report as offline_report
 from startup.sequence import run_startup_checks
@@ -50,12 +53,16 @@ def main(argv: list[str] | None = None) -> int:
             return 1
         signal.signal(signal.SIGINT, lambda *_: app.request_shutdown())
         signal.signal(signal.SIGTERM, lambda *_: app.request_shutdown())
+        app.services.register(HardwareManager(config, app.bus, app.state))
+        app.services.register(StatePersistence(
+            app.state, config.path("system.data_dir") / "state.json"))
         app.start()
         log.info("Eman core ready%s. Press Ctrl+C to stop.", " (degraded)" if startup.degraded else "")
         try:
             app.wait()
         finally:
             app.stop()
+        power_off(config.get("hardware.power_off_command"), app.shutdown_reason)
         return 0
     finally:
         if guard:
