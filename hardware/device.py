@@ -48,12 +48,28 @@ class Battery(Device):
         """None means no measurement yet; never invent one."""
 
 
-class Touch(Device):
-    kind = "touch"
+class SideTouch(Device):
+    """The touch sensor at the side light; holding it turns Eman off."""
+    kind = "side_touch"
 
     @abstractmethod
     def is_touched(self) -> bool | None:
         """None means the state is not known yet."""
+
+
+@dataclass(frozen=True)
+class TouchPoint:
+    x: float  # 0..1 from the left edge of the screen
+    y: float  # 0..1 from the top edge
+
+
+class ScreenTouch(Device):
+    """The touch layer of the active screen surface. One finger for now."""
+    kind = "screen_touch"
+
+    @abstractmethod
+    def read(self) -> TouchPoint | None:
+        """None means nothing is touching. Raise DeviceError on a fault."""
 
 
 class Light(Device):

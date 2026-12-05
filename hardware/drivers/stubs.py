@@ -8,7 +8,8 @@ from __future__ import annotations
 from collections import deque
 
 from hardware.device import (Battery, BatteryReading, Camera, DeviceError, Display, Frame,
-                             Light, Microphone, Sensors, Speaker, Touch)
+                             Light, Microphone, ScreenTouch, Sensors, SideTouch, Speaker,
+                             TouchPoint)
 
 
 class StubBattery(Battery):
@@ -19,12 +20,20 @@ class StubBattery(Battery):
         return self.reading
 
 
-class StubTouch(Touch):
+class StubSideTouch(SideTouch):
     is_stub = True
     touched = False
 
     def is_touched(self) -> bool:
         return self.touched
+
+
+class StubScreenTouch(ScreenTouch):
+    is_stub = True
+    point: TouchPoint | None = None
+
+    def read(self) -> TouchPoint | None:
+        return self.point
 
 
 class StubLight(Light):
@@ -100,8 +109,9 @@ class StubDisplay(Display):
         self.set_power(False)
 
 
-_STUBS = {cls.kind: cls for cls in (StubBattery, StubTouch, StubLight, StubSensors, StubCamera,
-                                    StubMicrophone, StubSpeaker, StubDisplay)}
+_STUBS = {cls.kind: cls for cls in (StubBattery, StubSideTouch, StubScreenTouch, StubLight,
+                                    StubSensors, StubCamera, StubMicrophone, StubSpeaker,
+                                    StubDisplay)}
 
 
 def factory(kind: str):

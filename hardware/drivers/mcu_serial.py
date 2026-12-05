@@ -1,7 +1,7 @@
-"""Touch, battery and side light through a microcontroller on a serial port.
+"""Side touch, battery and side light through a microcontroller on a serial port.
 
 Protocol (ASCII lines, proposed in docs/hardware.md; firmware not written yet):
-    MCU -> host   T 0|1                touch state, repeated at least once a second
+    MCU -> host   T 0|1                side touch state, repeated at least once a second
                   B <percent> 0|1      battery level and charging flag
     host -> MCU   L <r> <g> <b> 0|1    light colour and blink flag
 Tested against a Linux pseudo-terminal, not against a real board.
@@ -13,7 +13,7 @@ import threading
 import time
 from typing import Callable
 
-from hardware.device import Battery, BatteryReading, DeviceError, Light, Touch
+from hardware.device import Battery, BatteryReading, DeviceError, Light, SideTouch
 
 _BAUD = (9600, 19200, 38400, 57600, 115200)
 
@@ -159,7 +159,7 @@ class _SerialDevice:
         return sample[0] if sample else None
 
 
-class SerialTouch(_SerialDevice, Touch):
+class SerialTouch(_SerialDevice, SideTouch):
     def is_touched(self) -> bool | None:
         self.link.poll()
         return self._fresh(self.link.touch, "touch")

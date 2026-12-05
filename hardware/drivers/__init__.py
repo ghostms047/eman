@@ -14,7 +14,7 @@ def default_registry() -> DeviceRegistry:
     registry.register("camera", "ffmpeg", linux.FfmpegCamera.from_settings)
     registry.register("microphone", "alsa", linux.AlsaMicrophone.from_settings)
     registry.register("speaker", "alsa", linux.AlsaSpeaker.from_settings)
-    registry.register("touch", "serial", mcu_serial.SerialTouch.from_settings)
+    registry.register("side_touch", "serial", mcu_serial.SerialTouch.from_settings)
     registry.register("battery", "serial", mcu_serial.SerialBattery.from_settings)
     registry.register("light", "serial", mcu_serial.SerialLight.from_settings)
     return registry

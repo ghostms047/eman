@@ -5,7 +5,8 @@ from typing import Any, Callable, Mapping
 
 from hardware.device import Device, DeviceError
 
-KINDS = ("display", "camera", "microphone", "speaker", "touch", "light", "battery", "sensors")
+KINDS = ("display", "screen_touch", "camera", "microphone", "speaker", "side_touch", "light",
+         "battery", "sensors")
 Factory = Callable[[Mapping[str, Any], dict], Device]  # (device settings, shared objects)
 
 
