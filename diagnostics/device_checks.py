@@ -8,14 +8,16 @@ from core.config import Config
 from diagnostics.result import CheckResult, Status
 
 
-def _presence(config: Config, name: str, found: list[str], what: str) -> CheckResult:
-    driver = config.get(f"hardware.{name}.driver", "none")
+def _presence(config: Config, name: str, found: list[str], what: str,
+              section: str | None = None) -> CheckResult:
+    section = section or f"hardware.{name}"
+    driver = config.get(f"{section}.driver", "none")
     if driver == "mock":
         seen = f"{what} present" if found else f"no {what} found"
         return CheckResult(name, Status.DEGRADED if found else Status.UNAVAILABLE,
                            f"{seen}; using development stub")
     if driver == "serial":
-        port = config.get(f"hardware.{name}.port", "/dev/ttyACM0")
+        port = config.get(f"{section}.port", "/dev/ttyACM0")
         exists = Path(port).exists()
         return CheckResult(name, Status.OK if exists else Status.UNAVAILABLE,
                            f"serial port {port} {'present' if exists else 'missing'}")
@@ -40,7 +42,9 @@ def check_speaker(config: Config) -> CheckResult:
 def check_display(config: Config) -> CheckResult:
     found = [os.environ[v] for v in ("WAYLAND_DISPLAY", "DISPLAY") if os.environ.get(v)]
     found += [p.name for p in Path("/dev/dri").glob("card*")]
-    return _presence(config, "display", found, "display")
+    surface = config.get("hardware.screen.active_surface")
+    return _presence(config, "display", found, "display",
+                     f"hardware.screen.surfaces.{surface}.display")
 
 
 def check_battery(config: Config) -> CheckResult:

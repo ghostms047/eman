@@ -6,14 +6,15 @@ from pathlib import Path
 import pytest
 
 from core.application import EmanApp
-from core.config import Config
+from core.config import Config, ConfigError
 from core.event_types import EventType
 from core.persistence import StatePersistence
-from hardware.device import BatteryReading, DeviceError, DeviceStatus
+from hardware.device import BatteryReading, DeviceError, DeviceStatus, TouchPoint
 from hardware.drivers import default_registry, linux, mcu_serial
 from hardware.hardware_manager import HardwareManager
 from hardware.indicator import light_for
 from hardware.power import power_off
+from hardware.screen import active_surface
 from hardware.touch_hold import HoldDetector
 
 ROOT = Path(__file__).resolve().parents[2]
@@ -54,7 +55,7 @@ def names(events):
 def test_short_touch_ignored_long_hold_shuts_down_once():
     app, manager, clock, events = make()
     step(app, manager, clock, 0.2)
-    touch = manager.devices["touch"]
+    touch = manager.devices["side_touch"]
     touch.touched = True
     step(app, manager, clock, 4.5)
     touch.touched = False
@@ -79,7 +80,7 @@ def test_hold_survives_flicker_but_needs_initial_release():
 def test_faulty_touch_never_completes_a_hold():
     app, manager, clock, events = make()
     step(app, manager, clock, 0.2)
-    touch = manager.devices["touch"]
+    touch = manager.devices["side_touch"]
     touch.touched = True
     step(app, manager, clock, 3)
 
@@ -88,7 +89,7 @@ def test_faulty_touch_never_completes_a_hold():
 
     touch.is_touched = broken
     step(app, manager, clock, 5)
-    assert manager.status["touch"] is DeviceStatus.UNAVAILABLE
+    assert manager.status["side_touch"] is DeviceStatus.UNAVAILABLE
     assert EventType.SHUTDOWN_REQUESTED not in names(events)
 
 
@@ -225,3 +226,61 @@ def test_power_off_is_opt_in_and_only_for_touch():
     assert not power_off(None, "touch_hold", run)
     assert not power_off(["off"], None, run)
     assert power_off(["off"], "touch_hold", run) and calls == [["off"]]
+
+
+def test_only_the_active_surface_is_opened():
+    config = Config.load(ROOT)
+    surfaces = config.get("hardware.screen.surfaces")
+    surfaces["back"] = {"resolution": [266, 223], "display": {"driver": "nonsense"},
+                        "touch": {"driver": "nonsense"}}
+    app = EmanApp(config)
+    manager = HardwareManager(config, app.bus, app.state)
+    manager.start(threaded=False)
+    assert manager.surface.name == "front"
+    assert not manager.errors  # the unused side is never created
+    assert {"display", "screen_touch"} <= set(manager.devices)
+
+
+def test_configured_resolution_matches_the_face():
+    config = Config.load(ROOT)
+    surface = active_surface(config)
+    assert [surface.width, surface.height] == config.get("face.display_resolution")
+
+
+def test_screen_touch_events_and_never_shuts_down():
+    app, manager, clock, events = make()
+    screen = manager.devices["screen_touch"]
+    screen.point = TouchPoint(0.5, 0.25)
+    step(app, manager, clock, 8)  # far longer than the side-touch hold
+    screen.point = TouchPoint(1.4, 0.5)
+    step(app, manager, clock, 0.1)
+    screen.point = None
+    step(app, manager, clock, 0.1)
+    seen = [e for e in events if e.type.name.startswith("SCREEN_TOUCH")]
+    assert [e.type.name.rsplit("_", 1)[1] for e in seen] == ["STARTED", "MOVED", "ENDED"]
+    assert seen[0].payload["surface"] == "front"
+    assert seen[1].payload["x"] == 1.0 and not seen[2].payload["cancelled"]
+    assert EventType.SHUTDOWN_REQUESTED not in names(events)
+
+
+def test_screen_fault_cancels_touch():
+    app, manager, clock, events = make()
+    screen = manager.devices["screen_touch"]
+    screen.point = TouchPoint(0.1, 0.1)
+    step(app, manager, clock, 0.1)
+
+    def broken():
+        raise DeviceError("panel gone")
+
+    screen.read = broken
+    step(app, manager, clock, 0.1)
+    ended = [e for e in events if e.type is EventType.SCREEN_TOUCH_ENDED]
+    assert len(ended) == 1 and ended[0].payload["cancelled"]
+
+
+def test_bad_screen_setting_leaves_other_devices_running():
+    app, manager, _, _ = make(screen={"active_surface": "missing", "surfaces": {}})
+    assert manager.status["display"] is DeviceStatus.UNAVAILABLE
+    assert manager.status["side_touch"] is DeviceStatus.STUB
+    with pytest.raises(ConfigError):
+        active_surface(manager.config)

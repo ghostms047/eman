@@ -1,4 +1,4 @@
-"""Run the hardware layer on STUB devices: battery drain, a short touch, then a 5 s hold.
+"""Run the hardware layer on STUB devices: battery drain, a short side touch, then a 5 s hold.
 
     python3 scripts/simulate_hardware.py
 """
@@ -21,7 +21,7 @@ from hardware.hardware_manager import HardwareManager  # noqa: E402
 def main() -> int:
     config = Config.load(ROOT)
     config.get("hardware")["battery"] = {"driver": "mock", "poll_s": 0.1}
-    for kind in ("touch", "light"):
+    for kind in ("side_touch", "light"):
         config.get(f"hardware.{kind}")["driver"] = "mock"
     app = EmanApp(config)
     hardware = HardwareManager(config, app.bus, app.state)
@@ -35,7 +35,7 @@ def main() -> int:
                  EventType.SHUTDOWN_REQUESTED):
         app.bus.subscribe(kind, lambda e: say(f"{e.type.name} {dict(e.payload)}"))
     app.start()
-    battery, touch, light = (hardware.devices[k] for k in ("battery", "touch", "light"))
+    battery, touch, light = (hardware.devices[k] for k in ("battery", "side_touch", "light"))
     say("SIMULATION: every device here is a stub")
     for percent in (80, 18, 7):
         battery.reading = BatteryReading(percent, False)

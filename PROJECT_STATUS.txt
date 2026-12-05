@@ -15,7 +15,7 @@ COMPLETED:
 - Event bus, event types, central state, service lifecycle, safe shutdown
 - Python-level offline network guard and import scanner
 - Diagnostics and startup self-check with graceful degradation
-- 35 tests passing (Linux, Python 3.13, g++ 13)
+- 40 tests passing (Linux, Python 3.13, g++ 13)
 - Face reference analysis, including the 20-expression sheet (docs/face-engine.md)
 - Temporary face layers cut from owner art (21 expressions, 72 layers) with
   scripts/cut_face_layers.py; uploaded and merged (pull request #1)
@@ -25,6 +25,7 @@ COMPLETED:
 - Hardware layer: device interfaces, registry, manager, labelled stubs,
   Linux/serial drivers, 5 s touch shutdown, side light, state save/restore,
   scripts/simulate_hardware.py
+- Single active screen surface (display + screen touch), separate side touch
 
 IN PROGRESS:
 - Nothing
@@ -56,6 +57,9 @@ IMPORTANT DECISIONS:
 - Qt/QML and native rendering may be used for the face, as a separate process
 - Module folders are created only when they have real code
 - Failed devices are never replaced by stubs
+- Only one side of the dual-sided touch panel is used; the other is not driven.
+  Keep the surface abstraction extensible
+- Side touch (shutdown) and screen touch are separate devices
 - Touch shutdown stops Eman only; machine power-off is opt-in
 
 FILES CREATED:
@@ -65,7 +69,7 @@ FILES CREATED:
 - scripts/eman.service, scripts/cut_face_layers.py (needs numpy, scipy, Pillow)
 - tests/unit/, tests/integration/, tests/face/
 - face_engine/ (CMake, include/, src/, tools/, tests/)
-- hardware/, core/persistence.py, tests/hardware/, scripts/simulate_hardware.py
+- hardware/ (screen.py: surfaces), core/persistence.py, tests/hardware/, scripts/simulate_hardware.py
 - scripts/render_face_preview.py
 - assets/faces/ (references, temporary layers, expressions.json)
 - docs/architecture.md, docs/face-engine.md, docs/hardware.md
@@ -116,7 +120,7 @@ Not implemented.
 
 LAST ACTION:
 Built the Phase 2 hardware layer on branch feat/phase2-hardware (stacked on
-feat/face-animation-core).
+feat/face-animation-core), then limited it to one active screen surface.
 
 LAST COMMIT:
 See "git log" on feat/phase2-hardware (this file is in the final commit).

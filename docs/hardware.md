@@ -22,18 +22,31 @@ unavailable and retried; it is never replaced by a stub. Choose drivers in
 
 | Device | Drivers | Notes |
 |---|---|---|
-| display | mock | real driver waits for the panel model |
+| display, screen_touch | mock | active screen surface; real drivers wait for the panel model |
 | camera | mock, ffmpeg | one frame per call (V4L2) |
 | microphone, speaker | mock, alsa | arecord / aplay |
-| touch, light | mock, serial | microcontroller, protocol below |
+| side_touch, light | mock, serial | microcontroller, protocol below |
 | battery | mock, serial, sysfs | |
 | sensors | mock, sysfs | thermal zones |
 
 `mock` drivers are development stubs. No real driver has run on Eman's hardware.
 
-    {"touch": {"driver": "serial", "port": "/dev/ttyACM0"},
+    {"side_touch": {"driver": "serial", "port": "/dev/ttyACM0"},
      "light": {"driver": "serial", "port": "/dev/ttyACM0"},
      "battery": {"driver": "serial", "port": "/dev/ttyACM0"}}
+
+## Screen: one side of a dual-sided touch panel
+
+Eman uses one side. `hardware.screen` names the active surface; a surface is a
+display, its touch layer and a resolution. The other side is not configured,
+opened or driven. Screen touch publishes `SCREEN_TOUCH_STARTED`, `_MOVED` and
+`_ENDED` with the surface name and x, y from 0 to 1 (top-left origin); `_ENDED`
+has `cancelled` true after a fault, so it is not taken as a tap. It never shuts
+Eman down: that is the separate side touch sensor.
+
+For dual-side support later: add a second surface, let `hardware/screen.py`
+return several, key the two screen devices by surface in `HardwareManager`, and
+give the face renderer one output per surface. Events already carry the surface.
 
 ## Microcontroller serial protocol (proposal, firmware not written)
 
@@ -41,7 +54,7 @@ unavailable and retried; it is never replaced by a stub. Choose drivers in
 
 | Direction | Message | Meaning |
 |---|---|---|
-| board to PC | `T 0` / `T 1` | touch state; on change and at least once a second |
+| board to PC | `T 0` / `T 1` | side touch state; on change and at least once a second |
 | board to PC | `B <0-100> <0/1>` | battery percent and charging; at least every 10 s |
 | PC to board | `L <r> <g> <b> <0/1>` | light colour (0-255) and blink; repeated every 2 s |
 
@@ -49,7 +62,7 @@ The user running Eman needs access to the port (often the `dialout` group).
 
 ## Shutdown by touch
 
-A continuous 5 s touch publishes `SHUTDOWN_REQUESTED`; state is saved to
+A continuous 5 s touch on the side sensor publishes `SHUTDOWN_REQUESTED`; state is saved to
 `data/state.json`, then outputs are switched off. Short touches, contact
 flicker, a sensor already pressed at start-up and sensor faults do not trigger
 it. This stops Eman only. To also power off the computer set
