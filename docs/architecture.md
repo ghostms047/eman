@@ -5,6 +5,7 @@
 
 - `core/` owns the event bus, the single `StateStore`, configuration and service lifecycle.
 - Subsystems talk through events and never import each other's internals.
+- `hardware/` is the only code that touches devices (docs/hardware.md).
 - Python holds business logic. C++/QML (`face_engine/`, `ui/`) will run as a
   separate process, fed over a local Unix socket (`communication/`).
 - Timers (`tasks/`) and safety (`safety/`) must work without the LLM.

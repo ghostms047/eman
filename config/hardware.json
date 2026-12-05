@@ -1,2 +1,18 @@
-{"display": {"driver": "mock"}, "camera": {"driver": "mock"}, "microphone": {"driver": "mock"}, "speaker": {"driver": "mock"},
- "touch": {"driver": "mock", "shutdown_hold_s": 5.0}, "battery": {"driver": "mock"}}
+{
+  "poll_ms": 50,
+  "retry_s": 10,
+  "power_off_command": null,
+  "screen": {
+    "active_surface": "front",
+    "surfaces": {
+      "front": {"resolution": [266, 223], "display": {"driver": "mock"}, "touch": {"driver": "mock"}}
+    }
+  },
+  "camera": {"driver": "mock"},
+  "microphone": {"driver": "mock"},
+  "speaker": {"driver": "mock"},
+  "side_touch": {"driver": "mock", "shutdown_hold_s": 5.0, "release_debounce_s": 0.15},
+  "light": {"driver": "mock", "low_percent": 20, "critical_percent": 10},
+  "battery": {"driver": "mock", "poll_s": 5.0},
+  "sensors": {"driver": "mock"}
+}

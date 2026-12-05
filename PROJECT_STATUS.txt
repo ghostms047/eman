@@ -1,13 +1,13 @@
 PROJECT: Eman
 
 CURRENT PHASE:
-Phase 1 - Foundation (implemented on branch feat/phase1-foundation; awaiting owner review/merge)
+Phase 2 - Hardware (software layer built, no real hardware tested).
 
 CURRENT TASK:
-Owner review of the Phase 1 pull request.
+Owner review of the hardware layer pull request; confirm the microcontroller.
 
 OVERALL PROGRESS:
-About 10% (rough estimate).
+About 25% (rough estimate).
 
 COMPLETED:
 - Repository documentation and Project CC workflow
@@ -15,27 +15,33 @@ COMPLETED:
 - Event bus, event types, central state, service lifecycle, safe shutdown
 - Python-level offline network guard and import scanner
 - Diagnostics and startup self-check with graceful degradation
-- 16 tests passing (Linux, Python 3.13)
+- 40 tests passing (Linux, Python 3.13, g++ 13)
 - Face reference analysis, including the 20-expression sheet (docs/face-engine.md)
 - Temporary face layers cut from owner art (21 expressions, 72 layers) with
-  scripts/cut_face_layers.py; delivered to the owner as a zip for upload
+  scripts/cut_face_layers.py; uploaded and merged (pull request #1)
+- C++ face animation core: blink, gaze, idle motion, effect motion, shape and
+  colour transitions for all 21 expressions; preview tool; tests
+- Owner approved the face animation preview (pull request #2)
+- Hardware layer: device interfaces, registry, manager, labelled stubs,
+  Linux/serial drivers, 5 s touch shutdown, side light, state save/restore,
+  scripts/simulate_hardware.py
+- Single active screen surface (display + screen touch), separate side touch
 
 IN PROGRESS:
 - Nothing
 
 NEXT TASKS:
-1. Merge the Phase 1 pull request
-2. Owner uploads the assets/ folder (layers, references, expressions.json)
-3. Phase 2: device registry and hardware interfaces with clearly labelled stubs
-4. Touch 5-second hold -> SHUTDOWN_REQUESTED -> save state; battery indicator
-5. Phase 3: face engine (can start with the temporary layers)
+1. Merge pull request #2, then the hardware layer pull request
+2. Confirm the microcontroller; write firmware for docs/hardware.md protocol
+3. Qt/QML renderer around the Animator; local socket link to the Python core
+4. Phase 4 voice: capture, VAD, Persian STT and TTS (benchmark first)
+5. Listening/thinking behaviours; lip sync with the voice phase
 
 BLOCKED:
-- Hardware interfaces not specified (see docs/hardware.md)
-- Final layered face PNG assets not supplied
-- Face images and temporary layers not yet in the repository (owner upload;
-  binary files were not pushed through Composio)
+- Microcontroller, display panel and camera connection unknown (docs/hardware.md)
+- Final layered face PNG assets not supplied (temporary layers in use)
 - Gradient version of the "mischievous" face not supplied
+- Qt was not installed in the development workspace
 - AI/STT/TTS model selection requires benchmarking
 - Original master prompt was received cut off during "Phase 5 - AI"
 
@@ -50,28 +56,42 @@ IMPORTANT DECISIONS:
 - Network guard covers Python sockets only; scripts/eman.service covers the OS
 - Qt/QML and native rendering may be used for the face, as a separate process
 - Module folders are created only when they have real code
+- Failed devices are never replaced by stubs
+- Only one side of the dual-sided touch panel is used; the other is not driven.
+  Keep the surface abstraction extensible
+- Side touch (shutdown) and screen touch are separate devices
+- Touch shutdown stops Eman only; machine power-off is opt-in
 
 FILES CREATED:
 - main.py, pyproject.toml
 - config/, core/, offline/, diagnostics/, startup/
 - data/ and models/ (README and .gitignore only)
 - scripts/eman.service, scripts/cut_face_layers.py (needs numpy, scipy, Pillow)
-- tests/unit/, tests/integration/
+- tests/unit/, tests/integration/, tests/face/
+- face_engine/ (CMake, include/, src/, tools/, tests/)
+- hardware/ (screen.py: surfaces), core/persistence.py, tests/hardware/, scripts/simulate_hardware.py
+- scripts/render_face_preview.py
+- assets/faces/ (references, temporary layers, expressions.json)
 - docs/architecture.md, docs/face-engine.md, docs/hardware.md
 
 FILES MODIFIED:
-- PROJECT_STATUS.txt
+- main.py, core/application.py, core/event_types.py, diagnostics/,
+  config/hardware.json, docs/, PROJECT_STATUS.txt
 
 FILES STILL NEEDED:
-- hardware/, face_engine/, voice/, ai/, memory/, vision/, emotion/, tasks/,
+- face_engine/qml, voice/, ai/, memory/, vision/, emotion/, tasks/,
   safety/, users/, personality/, services/, ui/, communication/, security/
 
 KNOWN BUGS:
 - None known. Device checks test presence only (Linux).
+- Startup diagnostics still report the face renderer as not implemented
+  (correct: nothing draws on a screen yet).
 - Configuration values are not type-validated.
 
 HARDWARE STATUS:
-No drivers. Nothing tested on target hardware. VRAM and camera risks in docs/hardware.md.
+Software layer built. Default drivers are development stubs. sysfs, ffmpeg,
+ALSA and serial drivers tested only against fakes and a pseudo-terminal.
+Nothing tested on target hardware. VRAM and camera risks in docs/hardware.md.
 
 AI STATUS:
 Not implemented. config/ai.json values are provisional.
@@ -83,7 +103,8 @@ VISION STATUS:
 Not implemented.
 
 FACE ENGINE STATUS:
-Renderer not implemented. Reference analysis done; temporary layers prepared.
+Animation core implemented and tested off-screen. Blink, eye movement, idle
+motion and transitions: done. Lip sync and on-screen renderer: not implemented.
 
 EMOTION STATUS:
 Not implemented (state fields only).
@@ -98,12 +119,13 @@ SAFETY STATUS:
 Not implemented.
 
 LAST ACTION:
-Added the face layer cutting script and recorded owner decisions on the face.
+Built the Phase 2 hardware layer on branch feat/phase2-hardware (stacked on
+feat/face-animation-core), then limited it to one active screen surface.
 
 LAST COMMIT:
-See "git log" on feat/phase1-foundation (this file is in the final commit).
+See "git log" on feat/phase2-hardware (this file is in the final commit).
 
 NEXT CLAUDE INSTRUCTION:
 Read README.md and this file, then inspect the repository and open pull requests.
-Run "python3 -m pytest" and "python3 main.py --check". Once Phase 1 is merged,
-start Phase 2. Update this file after each significant step.
+Run "python3 -m pytest" and "python3 main.py --check".
+Apply owner feedback, then continue with NEXT TASKS.

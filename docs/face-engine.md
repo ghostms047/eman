@@ -1,6 +1,7 @@
 # Face engine: reference analysis
 
-Status: analysis only. No renderer exists yet. Do not redraw or restyle the art.
+Status: C++ animation core built (`face_engine/`). No on-screen Qt/QML renderer
+yet. Do not redraw or restyle the art.
 
 ## References (in assets/faces/reference/ once uploaded)
 
@@ -82,3 +83,21 @@ on the eye line. Horns and tear streams touch the eyes in the source, so they
 stay part of the eye layers. The owner's final PNGs replace these files.
 Native faces (`smirk`, `angry`) place the mouth lower than sheet faces; this is
 kept as drawn.
+
+## Animation core
+
+    cmake -S face_engine -B build/face && cmake --build build/face
+    ./build/face/eman_face_tests .
+    python3 scripts/render_face_preview.py build/face/eman_face_preview preview.mp4
+
+Needs CMake, a C++17 compiler and libpng. `Animator` takes expression requests
+and elapsed time and fills an RGBA buffer; a Qt item or display driver can show
+it. Tuning is data in `config/face.json` (`behaviours`, `effects`).
+
+- At rest the supplied pixels are shown unchanged (tested for all 21).
+- Idle motion and transitions only move, scale, fade and tint the layers.
+- Unlike shapes squash flat and swap near the closed point; similar shapes
+  dissolve. Colour is interpolated in OKLab over the whole transition.
+- Interrupting a transition continues from the frame on screen.
+- Not done: Qt/QML renderer, link to the Python event bus, lip sync,
+  listening/thinking behaviours.

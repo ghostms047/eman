@@ -20,6 +20,7 @@ class EmanApp:
         self.state = StateStore(self.bus)
         self.services = ServiceManager(self.bus)
         self._shutdown = threading.Event()
+        self.shutdown_reason: str | None = None
         self.bus.subscribe(EventType.SHUTDOWN_REQUESTED, self._on_shutdown)
 
     def start(self) -> None:
@@ -46,4 +47,5 @@ class EmanApp:
 
     def _on_shutdown(self, event: Event) -> None:
         log.info("Shutdown requested by %s", event.source)
+        self.shutdown_reason = event.payload.get("reason")
         self.request_shutdown()

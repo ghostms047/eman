@@ -34,6 +34,10 @@ class EventType(Enum):
     NETWORK_VIOLATION = auto()
     SYSTEM_READY = auto()
     SPEAK_REQUESTED = auto()
+    DEVICE_STATUS_CHANGED = auto()
+    SCREEN_TOUCH_STARTED = auto()
+    SCREEN_TOUCH_MOVED = auto()
+    SCREEN_TOUCH_ENDED = auto()
 
 
 @dataclass(frozen=True)
