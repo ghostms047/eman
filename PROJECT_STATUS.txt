@@ -1,13 +1,13 @@
 PROJECT: Eman
 
 CURRENT PHASE:
-Phase 3 - Face Engine (animation core), started before Phase 2 at the owner's request.
+Phase 2 - Hardware (software layer built, no real hardware tested).
 
 CURRENT TASK:
-Owner review of the face animation preview and pull request.
+Owner review of the hardware layer pull request; confirm the microcontroller.
 
 OVERALL PROGRESS:
-About 18% (rough estimate).
+About 25% (rough estimate).
 
 COMPLETED:
 - Repository documentation and Project CC workflow
@@ -15,25 +15,29 @@ COMPLETED:
 - Event bus, event types, central state, service lifecycle, safe shutdown
 - Python-level offline network guard and import scanner
 - Diagnostics and startup self-check with graceful degradation
-- 17 tests passing (Linux, Python 3.13, g++ 13)
+- 35 tests passing (Linux, Python 3.13, g++ 13)
 - Face reference analysis, including the 20-expression sheet (docs/face-engine.md)
 - Temporary face layers cut from owner art (21 expressions, 72 layers) with
   scripts/cut_face_layers.py; uploaded and merged (pull request #1)
 - C++ face animation core: blink, gaze, idle motion, effect motion, shape and
   colour transitions for all 21 expressions; preview tool; tests
+- Owner approved the face animation preview (pull request #2)
+- Hardware layer: device interfaces, registry, manager, labelled stubs,
+  Linux/serial drivers, 5 s touch shutdown, side light, state save/restore,
+  scripts/simulate_hardware.py
 
 IN PROGRESS:
 - Nothing
 
 NEXT TASKS:
-1. Owner judges the preview; tune config/face.json or motion code
-2. Phase 2: device registry and hardware interfaces with clearly labelled stubs
-3. Touch 5-second hold -> SHUTDOWN_REQUESTED -> save state; battery indicator
-4. Qt/QML renderer around the Animator; local socket link to the Python core
+1. Merge pull request #2, then the hardware layer pull request
+2. Confirm the microcontroller; write firmware for docs/hardware.md protocol
+3. Qt/QML renderer around the Animator; local socket link to the Python core
+4. Phase 4 voice: capture, VAD, Persian STT and TTS (benchmark first)
 5. Listening/thinking behaviours; lip sync with the voice phase
 
 BLOCKED:
-- Hardware interfaces not specified (see docs/hardware.md)
+- Microcontroller, display panel and camera connection unknown (docs/hardware.md)
 - Final layered face PNG assets not supplied (temporary layers in use)
 - Gradient version of the "mischievous" face not supplied
 - Qt was not installed in the development workspace
@@ -51,6 +55,8 @@ IMPORTANT DECISIONS:
 - Network guard covers Python sockets only; scripts/eman.service covers the OS
 - Qt/QML and native rendering may be used for the face, as a separate process
 - Module folders are created only when they have real code
+- Failed devices are never replaced by stubs
+- Touch shutdown stops Eman only; machine power-off is opt-in
 
 FILES CREATED:
 - main.py, pyproject.toml
@@ -59,15 +65,17 @@ FILES CREATED:
 - scripts/eman.service, scripts/cut_face_layers.py (needs numpy, scipy, Pillow)
 - tests/unit/, tests/integration/, tests/face/
 - face_engine/ (CMake, include/, src/, tools/, tests/)
+- hardware/, core/persistence.py, tests/hardware/, scripts/simulate_hardware.py
 - scripts/render_face_preview.py
 - assets/faces/ (references, temporary layers, expressions.json)
 - docs/architecture.md, docs/face-engine.md, docs/hardware.md
 
 FILES MODIFIED:
-- PROJECT_STATUS.txt, config/face.json, docs/face-engine.md
+- main.py, core/application.py, core/event_types.py, diagnostics/,
+  config/hardware.json, docs/, PROJECT_STATUS.txt
 
 FILES STILL NEEDED:
-- hardware/, face_engine/qml, voice/, ai/, memory/, vision/, emotion/, tasks/,
+- face_engine/qml, voice/, ai/, memory/, vision/, emotion/, tasks/,
   safety/, users/, personality/, services/, ui/, communication/, security/
 
 KNOWN BUGS:
@@ -77,7 +85,9 @@ KNOWN BUGS:
 - Configuration values are not type-validated.
 
 HARDWARE STATUS:
-No drivers. Nothing tested on target hardware. VRAM and camera risks in docs/hardware.md.
+Software layer built. Default drivers are development stubs. sysfs, ffmpeg,
+ALSA and serial drivers tested only against fakes and a pseudo-terminal.
+Nothing tested on target hardware. VRAM and camera risks in docs/hardware.md.
 
 AI STATUS:
 Not implemented. config/ai.json values are provisional.
@@ -105,13 +115,13 @@ SAFETY STATUS:
 Not implemented.
 
 LAST ACTION:
-Built the C++ face animation core and a preview video on branch
-feat/face-animation-core.
+Built the Phase 2 hardware layer on branch feat/phase2-hardware (stacked on
+feat/face-animation-core).
 
 LAST COMMIT:
-See "git log" on feat/face-animation-core (this file is in the final commit).
+See "git log" on feat/phase2-hardware (this file is in the final commit).
 
 NEXT CLAUDE INSTRUCTION:
 Read README.md and this file, then inspect the repository and open pull requests.
-Run "python3 -m pytest" (builds the C++ core) and "python3 main.py --check".
-Apply the owner's animation feedback, then start Phase 2.
+Run "python3 -m pytest" and "python3 main.py --check".
+Apply owner feedback, then continue with NEXT TASKS.
